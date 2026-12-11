@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner — Organize Your Focus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Landing / Role Onboarding View -->
+  <main id="landing-view" class="landing-view" aria-label="Study Planner Welcome">
+    <section class="landing-container">
+      <!-- Center Animated Hero Showcase -->
+      <div class="hero-showcase" aria-live="polite">
+        <div class="showcase-card" id="showcase-card">
+          <img
+            src="assets/student.jpg"
+            alt="Illustrated student studying at a desk"
+            class="showcase-slide is-active"
+            data-slide="student"
+          />
+          <img
+            src="assets/professional.jpg"
+            alt="Developer working at a multi-monitor setup"
+            class="showcase-slide"
+            data-slide="professional"
+          />
+          <div class="showcase-dots" aria-hidden="true">
+            <span class="dot is-active" data-dot="0"></span>
+            <span class="dot" data-dot="1"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role Selection Buttons -->
+      <div class="role-options" role="group" aria-label="Select your role">
+        <button
+          type="button"
+          class="role-btn"
+          id="btn-student"
+          data-role="student"
+        >
+          <span class="role-thumb-wrap">
+            <img
+              src="assets/student.jpg"
+              alt=""
+              class="role-thumb"
+              aria-hidden="true"
+            />
+          </span>
+          <span class="role-label">Student</span>
+        </button>
+
+        <button
+          type="button"
+          class="role-btn"
+          id="btn-professional"
+          data-role="professional"
+        >
+          <span class="role-thumb-wrap">
+            <img
+              src="assets/professional.jpg"
+              alt=""
+              class="role-thumb"
+              aria-hidden="true"
+            />
+          </span>
+          <span class="role-label">Others / Working Professional</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Main Planner Dashboard View (3-Column 1 : 3 : 2 Layout) -->
+  <section
+    id="dashboard-view"
+    class="dashboard-view is-hidden"
+    aria-label="Study Planner Dashboard"
+    hidden
+  >
+    <!-- Compact Top Role Strip -->
+    <header class="dash-topbar">
+      <div class="dash-brand">
+        <img
+          id="dash-avatar"
+          src="assets/student.jpg"
+          alt="Selected role avatar"
+          class="dash-avatar"
+        />
+        <div class="dash-brand-text">
+          <span class="dash-badge" id="dash-role-badge">Student Mode</span>
+          <h1 class="dash-title" id="dash-greeting">Academic Study Planner</h1>
+        </div>
+      </div>
+      <div class="dash-actions">
+        <button type="button" id="change-role-btn" class="switch-role-btn">
+          Switch Role
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Column Workspace (1fr : 3fr : 2fr) -->
+    <div class="planner-columns">
+      <!-- LEFT COLUMN (1 part): Top-to-Down Santa Pomodoro Journey Game -->
+      <aside class="journey-column" aria-label="Pomodoro Journey Game">
+        <div class="journey-header">
+          <h2>Santa's Focus Run</h2>
+          <span class="journey-progress-label" id="journey-progress-label">0%</span>
+        </div>
+
+        <div class="journey-lane" id="journey-lane">
+          <!-- Glitter cursor trail (scoped strictly to the game lane) -->
+          <canvas id="glitter-canvas" class="glitter-canvas" aria-hidden="true"></canvas>
+
+          <!-- Confetti layer -->
+          <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+          <!-- Start marker -->
+          <div class="track-start-badge">Start</div>
+
+          <!-- Vertical Clean Dashed Path -->
+          <div class="journey-track" aria-hidden="true">
+            <div class="journey-track-fill" id="journey-track-fill"></div>
+          </div>
+
+          <!-- Moving Santa + Carried Gift -->
+          <div class="santa-runner" id="santa-runner">
+            <div class="carried-gift" title="Focus Gift">
+              <img src="assets/gift-box.png" alt="Carried gift box" />
+            </div>
+            <div class="santa-avatar-wrap">
+              <img
+                src="assets/santa-character.jpg"
+                alt="Santa journey avatar"
+                class="santa-avatar"
+              />
+            </div>
+          </div>
+
+          <!-- Destination Gift Station -->
+          <div class="gift-station" id="gift-station">
+            <div class="gift-burst-glow" aria-hidden="true"></div>
+            <div class="gift-box-stage" id="gift-box-stage">
+              <div class="gift-lid-overlay" aria-hidden="true"></div>
+              <img
+                src="assets/gift-box.png"
+                alt="Destination gift box"
+                class="station-gift-img"
+              />
+            </div>
+            <span class="gift-station-label" id="gift-station-label">
+              Finish Station
+            </span>
+          </div>
+        </div>
+
+        <div class="journey-controls">
+          <button type="button" id="preview-finish-btn" class="journey-btn">
+            Replay Finish
+          </button>
+          <button type="button" id="reset-journey-btn" class="journey-btn journey-btn-ghost">
+            Reset Track
+          </button>
+        </div>
+      </aside>
+
+      <!-- MIDDLE COLUMN (3 parts): Priority Tasks + Pomodoro Clock (top) & To-Do List (bottom) -->
+      <div class="middle-column">
+        <div class="middle-top-row">
+          <!-- Priority Tasks Sticky Note -->
+          <section class="sticky-card priority-note" aria-label="Priority Tasks">
+            <div class="sticky-header">
+              <h2>Priority Tasks</h2>
+              <span class="note-count" id="priority-count">0/0</span>
+            </div>
+
+            <form id="priority-form" class="inline-add-form">
+              <input
+                type="text"
+                id="priority-input"
+                placeholder="Add a top priority..."
+                maxlength="100"
+                required
+              />
+              <button type="submit" class="add-note-btn" aria-label="Add priority task">
+                +
+              </button>
+            </form>
+
+            <ul id="priority-list" class="check-list"></ul>
+            <p id="priority-empty" class="note-empty-msg">
+              No priority tasks yet.
+            </p>
+          </section>
+
+          <!-- Pomodoro Clock Card -->
+          <section class="pomodoro-card" aria-label="Pomodoro Timer">
+            <div class="pomodoro-top">
+              <h2>Pomodoro</h2>
+              <div class="mode-switcher" role="group" aria-label="Focus duration switcher">
+                <button
+                  type="button"
+                  class="mode-btn is-active"
+                  data-preset="25-5"
+                  id="preset-25-5"
+                >
+                  25 min
+                </button>
+                <button
+                  type="button"
+                  class="mode-btn"
+                  data-preset="50-10"
+                  id="preset-50-10"
+                >
+                  50 min
+                </button>
+              </div>
+            </div>
+
+            <!-- Clean Numbered Circular Dial -->
+            <div class="clock-housing">
+              <svg
+                class="clock-svg"
+                viewBox="0 0 220 220"
+                role="img"
+                aria-label="Pomodoro countdown clock"
+              >
+                <circle cx="110" cy="110" r="102" class="clock-face" />
+                <circle cx="110" cy="110" r="95" class="clock-progress-track" />
+                <circle
+                  id="clock-progress-ring"
+                  cx="110"
+                  cy="110"
+                  r="95"
+                  class="clock-progress-ring"
+                />
+                <g id="clock-dial-marks"></g>
+              </svg>
+
+              <div class="clock-readout-wrap">
+                <span class="clock-phase" id="clock-phase">Focus • 25m</span>
+                <div class="clock-readout" id="timer-display">25:00</div>
+              </div>
+            </div>
+
+            <!-- Optional Break Controls -->
+            <div class="break-options-row">
+              <label class="auto-break-toggle" for="auto-break-checkbox">
+                <input type="checkbox" id="auto-break-checkbox" />
+                <span>Auto-switch to break</span>
+              </label>
+              <button
+                type="button"
+                id="start-break-btn"
+                class="break-action-btn is-hidden"
+                hidden
+              >
+                Start 5m Break
+              </button>
+            </div>
+
+            <div class="pomodoro-controls">
+              <button type="button" id="timer-start-btn" class="pomo-btn pomo-btn-primary">
+                Start
+              </button>
+              <button type="button" id="timer-pause-btn" class="pomo-btn">
+                Pause
+              </button>
+              <button type="button" id="timer-reset-btn" class="pomo-btn">
+                Reset
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- To-Do List Sticky Note (Longer) -->
+        <section class="sticky-card todo-note" aria-label="To-Do List">
+          <div class="sticky-header">
+            <h2>To-Do List</h2>
+            <span class="note-count" id="todo-count">0/0</span>
+          </div>
+
+          <form id="todo-form" class="inline-add-form">
+            <input
+              type="text"
+              id="todo-input"
+              placeholder="Add a task to your checklist..."
+              maxlength="120"
+              required
+            />
+            <button type="submit" class="add-note-btn" aria-label="Add to-do item">
+              +
+            </button>
+          </form>
+
+          <ul id="todo-list" class="check-list todo-check-list"></ul>
+          <p id="todo-empty" class="note-empty-msg">
+            Your to-do list is clear. Add a task above!
+          </p>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN (2 parts): Three Stacked Warm Tan Boxes (#E2CCB0) -->
+      <div class="right-column">
+        <!-- Box 1: Calendar with Festive Hanging Month Banner -->
+        <section class="pastel-box calendar-box" aria-label="Calendar">
+          <div class="calendar-header">
+            <button
+              type="button"
+              id="cal-prev-btn"
+              class="cal-nav-btn"
+              aria-label="Previous month"
+            >
+              ‹
+            </button>
+            <div class="festive-banner" id="festive-banner">
+              <div class="banner-cord" aria-hidden="true"></div>
+              <div class="banner-letters" id="cal-month-banner" aria-live="polite"></div>
+              <span class="banner-year" id="cal-year-label">2026</span>
+            </div>
+            <button
+              type="button"
+              id="cal-next-btn"
+              class="cal-nav-btn"
+              aria-label="Next month"
+            >
+              ›
+            </button>
+          </div>
+
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div id="cal-days-grid" class="cal-days-grid"></div>
+        </section>
+
+        <!-- Box 2: Goals -->
+        <section class="pastel-box goals-box" aria-label="Goals">
+          <div class="pastel-box-header">
+            <h2>Goals</h2>
+            <span class="note-count" id="goals-count">0/0</span>
+          </div>
+
+          <form id="goal-form" class="inline-add-form goal-form">
+            <input
+              type="text"
+              id="goal-input"
+              placeholder="Add a short or long-term goal..."
+              maxlength="120"
+              required
+            />
+            <button type="submit" class="add-note-btn" aria-label="Add goal">
+              +
+            </button>
+          </form>
+
+          <ul id="goals-list" class="check-list goals-list"></ul>
+          <p id="goals-empty" class="note-empty-msg">
+            Set a goal to stay focused!
+          </p>
+        </section>
+
+        <!-- Box 3: Motivational Quotes -->
+        <section class="pastel-box motivation-box" aria-label="Motivation">
+          <div class="pastel-box-header">
+            <h2>Motivation</h2>
+            <button type="button" id="next-quote-btn" class="quote-cycle-btn">
+              Next Quote
+            </button>
+          </div>
+          <blockquote class="motivation-quote" id="motivation-quote">
+            "Small consistent steps every day build extraordinary mastery."
+          </blockquote>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
